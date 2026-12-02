@@ -1,0 +1,20 @@
+[
+  {
+    "preset": "120m",
+    "parameters": 116412672,
+    "vocabulary": 16384,
+    "supervised_tokens": 49,
+    "loss": 9.860969543457031,
+    "gradient_norm": 29.918140411376953,
+    "cuda_peak_allocated_bytes": 2033613824
+  },
+  {
+    "preset": "350m",
+    "parameters": 354480640,
+    "vocabulary": 16384,
+    "supervised_tokens": 49,
+    "loss": 9.806122779846191,
+    "gradient_norm": 34.853824615478516,
+    "cuda_peak_allocated_bytes": 5877271552
+  }
+]

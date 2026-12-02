@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.chatml text eol=lf
+*.jinja text eol=lf
+*.safetensors binary
+*.gguf binary

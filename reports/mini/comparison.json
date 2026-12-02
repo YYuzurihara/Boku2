@@ -1,0 +1,35 @@
+{
+  "before": "0e41766ffcf8f021514a8007798574e8a7a25d5228b7e1ceaa5b78f459496e4b",
+  "after": "6a8e6886c2b817aea4250e7573ddd8371f441b577b5b92d00a42fc79b7b8c9fa",
+  "problem_count": 40,
+  "direction": "after minus before",
+  "metrics": {
+    "pass@1": -0.00625,
+    "pass@8": -0.025,
+    "format_rate": 0.015625,
+    "compile_rate": -0.00625,
+    "avg_think_tokens": -0.509375
+  },
+  "ci95": {
+    "pass@1": [
+      -0.015625,
+      0.0
+    ],
+    "pass@8": [
+      -0.075,
+      0.0
+    ],
+    "format_rate": [
+      -0.028125,
+      0.065625
+    ],
+    "compile_rate": [
+      -0.015625,
+      0.0
+    ],
+    "avg_think_tokens": [
+      -1.4969531249999999,
+      0.4219531249999996
+    ]
+  }
+}

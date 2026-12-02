@@ -1,0 +1,4 @@
+<|im_start|>user
+/// Compute the saturating product of `values` and 9, followed by saturating addition of `key`.
+pub fn derive_ukvljt(key: i64, values: i64) -> i64<|im_end|>
+<|im_start|>assistant

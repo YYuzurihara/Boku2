@@ -1,0 +1,15 @@
+preset: boku2-120m
+seed: 1234
+examples: 50000
+max_level: 4
+curriculum: true
+steps: 2000
+batch_size: 4
+grad_accum: 8
+lr: 0.0003
+warmup_fraction: 0.05
+lr_floor_ratio: 0.1
+weight_decay: 0.1
+grad_clip: 1.0
+precision: auto
+save_every: 100

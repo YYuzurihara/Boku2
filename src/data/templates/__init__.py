@@ -1,0 +1,1 @@
+"""Parameterized Rust task templates."""

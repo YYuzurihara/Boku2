@@ -1,0 +1,32 @@
+{
+  "count": 8192,
+  "split": "train",
+  "seed": 1234,
+  "templates": {
+    "saturating_affine": 456,
+    "bit_rotate": 456,
+    "subtract_pair": 455,
+    "sign_class": 455,
+    "count_below": 455,
+    "reverse_prefix": 455,
+    "largest_multiple": 455,
+    "second_word": 455,
+    "checked_option": 455,
+    "take_while": 455,
+    "char_at": 455,
+    "lower_bound": 455,
+    "independent_sum": 455,
+    "parentheses": 455,
+    "graph_distance": 455,
+    "decimal_parser": 455,
+    "generic_min": 455,
+    "iterator_last": 455
+  },
+  "levels": {
+    "1": 2732,
+    "2": 2275,
+    "3": 2275,
+    "4": 910
+  },
+  "duplicate_fraction": 0.0
+}

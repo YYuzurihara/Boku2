@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boku2"
+version = "0.1.0"
+description = "A synthetic-data Rust coding model with execution-based reinforcement learning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5",
+    "numpy>=1.26",
+    "PyYAML>=6",
+    "tokenizers>=0.21",
+    "safetensors>=0.4",
+    "transformers>=4.51,<6",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+logs = ["tensorboard>=2.16"]
+plots = ["matplotlib>=3.8"]
+gguf = ["mistral-common[sentencepiece]>=1.8.3,<1.10", "sentencepiece>=0.2", "protobuf>=4", "tqdm>=4.27"]
+
+[tool.setuptools]
+package-dir = { boku2 = "src" }
+packages = [
+    "boku2", "boku2.data", "boku2.data.templates", "boku2.model",
+    "boku2.verifier", "boku2.tokenizer", "boku2.export", "boku2.train",
+]
+
+[tool.setuptools.package-data]
+"boku2.tokenizer" = ["chat_template.jinja"]
+"boku2.export" = ["llama_probe.cpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
