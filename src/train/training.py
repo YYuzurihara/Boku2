@@ -124,7 +124,7 @@ def optimizer_step(model, optimizer, clip):
     return float(norm)
 
 
-def save_state(directory, stage, step, model, optimizer, tokenizer_hash, args):
+def save_state(directory, stage, step, model, optimizer, tokenizer_hash, args, *, sft_progress=None):
     numpy_kind, numpy_keys, position, has_gauss, cached = np.random.get_state()
     state = dict(stage=stage, step=step, config=asdict(model.config),
                  model=model.state_dict(), optimizer=optimizer.state_dict(),
@@ -134,6 +134,8 @@ def save_state(directory, stage, step, model, optimizer, tokenizer_hash, args):
                                                      for k, v in vars(args).items()})
     if next(model.parameters()).is_cuda:
         state["cuda_rng"] = torch.cuda.get_rng_state()
+    if sft_progress is not None:
+        state["sft_progress"] = sft_progress
     with tempfile.NamedTemporaryFile(dir=directory, suffix=".tmp", delete=False) as stream:
         temp = Path(stream.name)
     try:

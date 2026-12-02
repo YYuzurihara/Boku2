@@ -1,0 +1,15 @@
+model_config: configs/model_120m.yaml
+seed: 1234
+target_tokens: 2400000000
+max_level: 4
+curriculum: true
+batch_size: 64
+grad_accum: 4
+lr: 0.0003
+warmup_fraction: 0.05
+lr_floor_ratio: 0.1
+weight_decay: 0.1
+grad_clip: 1.0
+device: cuda
+precision: bf16
+save_every: 500

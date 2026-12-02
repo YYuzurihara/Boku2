@@ -6,11 +6,13 @@ import json
 import math
 from pathlib import Path
 import random
+import time
 
 import torch.nn.functional as F
 import yaml
 
 from boku2.data.dataset import ProblemPool, packed_batch, shifted_batch
+from boku2.data.generator import TrainingStream
 from boku2.model.config import ModelConfig
 from boku2.model.qwen3 import Boku2
 from boku2.tokenizer.train_bpe import format_completion, format_prompt
@@ -81,6 +83,8 @@ def sample_row(pool, traces, fraction, level, tokenizer, context):
 
 def train(args):
     validate_common(args)
+    if args.target_tokens is not None and args.target_tokens < 1:
+        raise ValueError("--target-tokens must be positive")
     if min(args.batch_size, args.grad_accum) < 1 or not 1 <= args.max_level <= 4:
         raise ValueError("invalid batch size, gradient accumulation, or maximum level")
     if not (0 <= args.tier2_fraction < 1 and 0 <= args.warmup_fraction <= 1
@@ -99,27 +103,53 @@ def train(args):
         model = Boku2(model_config(args.model_config, args.preset, tokenizer.vocab_size)).to(device)
     optimizer = make_optimizer(model, args)
     start = restore(state, "sft", tok_hash, optimizer, device) if args.resume else 0
+    token_run = args.target_tokens is not None
+    progress = dict(data_tokens=0, assistant_tokens=0, examples=0, next_index=0)
+    if args.resume and (token_run or "sft_progress" in state):
+        if not token_run or "sft_progress" not in state:
+            raise ValueError("resuming by token count requires a token-budget checkpoint")
+        if args.seed != state["args"]["seed"] or str(args.data) != str(state["args"].get("data")):
+            raise ValueError("resume with the checkpoint's training seed and data source")
+        progress = state["sft_progress"]
     del state
-    if start >= args.steps:
-        raise ValueError("checkpoint has already reached --steps")
-    pool = ProblemPool(args.data, args.examples, args.seed)
+    goal = args.target_tokens if token_run else args.steps
+    completed = progress["data_tokens"] if token_run else start
+    if completed >= goal:
+        raise ValueError("checkpoint has already reached the training target")
+    pool = (TrainingStream(args.seed, progress["next_index"]) if token_run and args.data is None
+            else ProblemPool(args.data, args.examples, args.seed))
     traces = load_traces(args.tier2)
     log = TrainingLog(args, start)
     model.train()
+    step = start
+    initial_tokens = progress["data_tokens"]
+    started = time.monotonic()
     try:
-        for step in range(start + 1, args.steps + 1):
+        while completed < goal:
+            step += 1
             level = args.max_level
             if args.curriculum:
                 # Unlock all levels by halfway, then sample the full distribution.
-                progress = (step - 1) / max(1, args.steps - 1)
-                level = min(args.max_level, 1 + int(2 * args.max_level * progress))
-            rate = learning_rate(step, args.steps, args.lr, args.warmup_fraction, args.lr_floor_ratio)
+                fraction = completed / max(1, goal - 1)
+                level = min(args.max_level, 1 + int(2 * args.max_level * fraction))
+            rows = []
+            data_tokens = 0
+            for _ in range(args.grad_accum * args.batch_size):
+                prompt, response = sample_row(pool, traces, args.tier2_fraction, level, tokenizer,
+                                              model.config.max_position_embeddings)
+                rows.append((prompt, response))
+                # Count the serialized prompt and assistant response (including EOS) once.
+                data_tokens += len(prompt) + len(response)
+                if token_run and completed + data_tokens >= goal:
+                    break
+            completed = completed + data_tokens if token_run else step
+            rate = learning_rate(min(completed, goal), goal, args.lr, args.warmup_fraction, args.lr_floor_ratio)
             for group in optimizer.param_groups:
                 group["lr"] = rate
-            rows = [sample_row(pool, traces, args.tier2_fraction, level, tokenizer,
-                               model.config.max_position_embeddings)
-                    for _ in range(args.grad_accum * args.batch_size)]
             target_count = sum(len(response) for _, response in rows)
+            if token_run:
+                # Reorder only inside this update to reduce padding in the microbatches.
+                rows.sort(key=lambda row: len(row[0]) + len(row[1]))
             loss_sum = 0.0
             for i in range(0, len(rows), args.batch_size):
                 batch = rows[i:i+args.batch_size]
@@ -139,10 +169,22 @@ def train(args):
                 loss_sum += summed.item()
                 del logits, summed
             norm = optimizer_step(model, optimizer, args.grad_clip)
-            log.write(dict(step=step, loss=loss_sum / target_count, lr=rate, grad_norm=norm,
-                           assistant_tokens=target_count, max_level=level))
-            if step % args.save_every == 0 or step == args.steps:
-                save_state(log.directory, "sft", step, model, optimizer, tok_hash, args)
+            metrics = dict(step=step, loss=loss_sum / target_count, lr=rate, grad_norm=norm,
+                           assistant_tokens=target_count, max_level=level)
+            if token_run:
+                progress["data_tokens"] += data_tokens
+                progress["assistant_tokens"] += target_count
+                progress["examples"] += len(rows)
+                if isinstance(pool, TrainingStream):
+                    progress["next_index"] = pool.next_index
+                elapsed = time.monotonic() - started
+                metrics.update(data_tokens=data_tokens, data_tokens_seen=progress["data_tokens"],
+                               assistant_tokens_seen=progress["assistant_tokens"], examples_seen=progress["examples"],
+                               session_seconds=elapsed, tokens_per_second=(completed - initial_tokens) / elapsed)
+            log.write(metrics)
+            if step % args.save_every == 0 or completed >= goal or (token_run and step == 10):
+                save_state(log.directory, "sft", step, model, optimizer, tok_hash, args,
+                           sft_progress=progress if token_run else None)
     finally:
         log.close()
 
@@ -153,6 +195,9 @@ def main(argv=None):
     parser.add_argument("--preset", choices=("tiny", "boku2-120m", "boku2-350m"), default="boku2-120m")
     parser.add_argument("--model-config", type=Path, help="Explicit model geometry YAML, overrides --preset on a fresh run.")
     parser.add_argument("--steps", type=int, default=2000)
+    parser.add_argument("--target-tokens", type=int,
+                        help="Use a token budget instead of steps. Count unpadded prompt + response; "
+                             "finish the last whole example. Without --data, stream distinct train prompts.")
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--grad-accum", type=int, default=8)
     parser.add_argument("--lr", type=float, default=3e-4)

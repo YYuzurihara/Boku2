@@ -13,6 +13,22 @@ from .templates.patterns import PATTERNS
 from .test_builder import argument_values, build_test_harness
 
 
+NAME_PREFIXES = ("compute", "find", "derive", "resolve", "select")
+NAME_SPACE = len(NAME_PREFIXES) * 26**6
+SPLIT_BUCKETS = {"train": range(8), "val": range(8, 9), "test": range(9, 10)}
+
+
+def name_bucket(name):
+    return int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], "big") % 10
+
+
+@dataclass(frozen=True)
+class TrainingExample:
+    prompt: str
+    reasoning: str
+    reference: str
+
+
 @dataclass(frozen=True)
 class Problem:
     id: str
@@ -51,6 +67,10 @@ def generate_problem(index: int, split="train", seed=0, level=None) -> Problem:
     split = "test" if split == "eval" else split
     if split not in ("train", "val", "test") or index < 0 or level not in (None, 1, 2, 3, 4):
         raise ValueError("invalid split, negative index, or level outside 1..4")
+    return _render_problem(index, split, seed, level)
+
+
+def _render_problem(index, split, seed, level, stream_name=None):
     rng = random.Random(f"boku2-v1/{seed}/{split}/{index}/{level}")
     available = [p for p in PATTERNS if level is None or p.level == level]
     pattern = available[index % len(available)]
@@ -60,25 +80,68 @@ def generate_problem(index: int, split="train", seed=0, level=None) -> Problem:
                  "b": rng.choice(("target", "key", "bound", "other", "next_value"))}
     substitute = lambda text: Rust(text).substitute(variables)
     # Deterministic name partition precludes exact prompt overlap even across different seeds.
-    ranges = {"train": range(8), "val": range(8, 9), "test": range(9, 10)}
-    while True:
-        name = rng.choice(("compute", "find", "derive", "resolve", "select"))
-        name += "_" + "".join(rng.choices("abcdefghijklmnopqrstuvwxyz", k=6))
-        if int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], "big") % 10 in ranges[split]:
-            break
+    name = stream_name
+    if name is None:
+        while True:
+            name = rng.choice(NAME_PREFIXES)
+            name += "_" + "".join(rng.choices("abcdefghijklmnopqrstuvwxyz", k=6))
+            if name_bucket(name) in SPLIT_BUCKETS[split]:
+                break
     args = list(pattern.args)
     rng.shuffle(args)
     declarations = ", ".join(f"{variables[key]}: {substitute(type_)}" for key, type_, _ in args)
     signature = f"pub fn {name}{pattern.generics}({declarations}) -> {substitute(pattern.result)}"
     comment = rng.choice(("Return ", "Compute ", "Find ")) + substitute(pattern.spec) + "."
     body = "\n".join("    " + line for line in substitute(pattern.body).splitlines())
+    prompt = "/// " + comment + "\n" + signature
+    reference = signature + " {\n" + body + "\n}"
+    if stream_name is not None:
+        return TrainingExample(prompt, pattern.plan, reference)
     values = [argument_values(kind, ty, rng) for _, _, kind in args]
     # Cycle shorter edge-case sets so longer random/Unicode sets are fully exercised.
     calls = [name + "(" + ", ".join(v[i % len(v)] for v in values) + ")"
              for i in range(max(map(len, values)))]
     return Problem(f"{split}-{seed}-L{level or 'all'}-{index}", split, pattern.level, pattern.name,
-                   "/// " + comment + "\n" + signature, pattern.plan, signature + " {\n" + body + "\n}",
+                   prompt, pattern.plan, reference,
                    list(dict.fromkeys(calls)))
+
+
+class TrainingStream:
+    """Walk distinct train-split names without storing a corpus or a deduplication set."""
+
+    def __init__(self, seed, next_index=0):
+        self.seed = seed
+        self.next_index = next_index
+        self.offset = random.Random(seed).getrandbits(32)
+
+    def name_at(self, index):
+        # Cycle-walk a seeded permutation over 32-bit integers into the name space.
+        # Xor-shifts and multiplication by odd numbers are invertible. The mixing
+        # keeps nearby template indices from sharing easily predictable letters.
+        number = index
+        while True:
+            number = (number + self.offset) & 0xffffffff
+            number = ((number ^ (number >> 16)) * 0x85ebca6b) & 0xffffffff
+            number = ((number ^ (number >> 13)) * 0xc2b2ae35) & 0xffffffff
+            number ^= number >> 16
+            if number < NAME_SPACE:
+                break
+        prefix, suffix = divmod(number, 26**6)
+        letters = []
+        for _ in range(6):
+            suffix, letter = divmod(suffix, 26)
+            letters.append(chr(ord("a") + letter))
+        return NAME_PREFIXES[prefix] + "_" + "".join(letters)
+
+    def sample(self, max_level):
+        level = random.randint(1, max_level)
+        while self.next_index < NAME_SPACE:
+            index = self.next_index
+            self.next_index += 1
+            name = self.name_at(index)
+            if name_bucket(name) in SPLIT_BUCKETS["train"]:
+                return _render_problem(index, "train", self.seed, level, stream_name=name)
+        raise RuntimeError("all distinct training names have been consumed")
 
 
 def load_jsonl(path):
