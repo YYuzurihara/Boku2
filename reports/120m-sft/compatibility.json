@@ -1,0 +1,218 @@
+{
+  "checkpoint_sha256": "eb8acb85a3d43de6a40d983baea238731617d90c1250aa5e81e2e4bf526d3611",
+  "stage": "sft",
+  "step": 80845,
+  "parameters": 116412672,
+  "vocabulary_size": 16384,
+  "tokenizer_sha256": "71c55a69f0778f0d4bee67233dd652043dfcdd3429c0edc2063eb04d2887cbf7",
+  "environment": {
+    "device": "CPU",
+    "torch_threads": 3,
+    "native_probe_threads": 2,
+    "cli_threads": 3,
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)",
+    "llama_cpp_commit": "a7a98e0fffed794396b3fbad4dcdbbc184963645"
+  },
+  "artifacts": {
+    "model.safetensors": {
+      "bytes": 465665464,
+      "sha256": "f20bc98429415ef5d0e0ea116c64a85dcddedd31811d98a583bb1dbb3f0392df"
+    },
+    "f32.gguf": {
+      "bytes": 466143392,
+      "sha256": "e3226267e130adc2d14cb3c5dcc9a8262856ed78b5c8e16d1e1b79578e7dc003"
+    },
+    "bf16.gguf": {
+      "bytes": 233359520,
+      "sha256": "2ec4ee44f17ef374419f7abde65897e000ea35ec83e199f4e6425268be1f6fdd"
+    },
+    "Q8_0.gguf": {
+      "bytes": 124242080,
+      "sha256": "08445c8d8ac8d31a26c116f35f1ba91ea2edb1f4d340b8ed12520b0ca5c74b36"
+    }
+  },
+  "hf_load": {
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "mismatched_keys": []
+  },
+  "tokenization": {
+    "count": 1000,
+    "hf_llama_exact": 1000,
+    "hf_native_exact": 1000,
+    "construction": "1000 held-out generated tasks at indices 0..999, split=test, seed=20261203, any level. Cycle raw prompt / ChatML prompt / tagged completion / Rust source. Append newline, tab, 4 spaces, // 日本語 🦀 e plus combining acute, CRLF. llama_tokenize(add_special=false,parse_special=true), HF add_special_tokens=False."
+  },
+  "trained_f32": {
+    "method": "CPU float32, same held-out ChatML token IDs. Compare all vocabulary logits at all prompt positions (stock HF vs native) and the final prompt position (llama_get_logits_ith vs native). Probe uses GGML_TYPE_F32 K/V, flash attention disabled, greedy argmax, stop on EOS. Native greedy uses static KV and temperature=0.",
+    "split": "test",
+    "seed": 20261203,
+    "indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_new_tokens": 384,
+    "native_hf_threshold": 0.0001,
+    "native_gguf_threshold": 0.001,
+    "all_pass_hf_threshold": true,
+    "all_pass_gguf_threshold": true,
+    "all_greedy_exact": true,
+    "comparisons": [
+      {
+        "problem": "test-20261203-L1-0",
+        "prompt_tokens": 51,
+        "native_hf_max_abs_all_positions": 0.0,
+        "native_gguf_max_abs_final_position": 6.67572021484375e-06,
+        "greedy": {
+          "exact_token_ids": true,
+          "native_tokens": 50,
+          "llama_tokens": 50,
+          "native_eos": true,
+          "llama_eos": true
+        }
+      },
+      {
+        "problem": "test-20261203-L2-1",
+        "prompt_tokens": 50,
+        "native_hf_max_abs_all_positions": 0.0,
+        "native_gguf_max_abs_final_position": 6.67572021484375e-06,
+        "greedy": {
+          "exact_token_ids": true,
+          "native_tokens": 49,
+          "llama_tokens": 49,
+          "native_eos": true,
+          "llama_eos": true
+        }
+      },
+      {
+        "problem": "test-20261203-L3-2",
+        "prompt_tokens": 35,
+        "native_hf_max_abs_all_positions": 0.0,
+        "native_gguf_max_abs_final_position": 7.62939453125e-06
+      },
+      {
+        "problem": "test-20261203-L4-3",
+        "prompt_tokens": 45,
+        "native_hf_max_abs_all_positions": 0.0,
+        "native_gguf_max_abs_final_position": 3.814697265625e-06
+      }
+    ]
+  },
+  "llama_cli": [
+    {
+      "model": "BF16",
+      "problem": "test-20261203-L1-0",
+      "prompt": "/// Find the saturating product of `input` and 3, followed by saturating addition of `other`.\npub fn find_sqpccv(input: i32, other: i32) -> i32",
+      "stdout_sha256": "bcd140b81c7b65f8affe9dcde66ef1c05a178c8f72ded5eb2dc7f63510d0ffe7",
+      "cli_flags": [
+        "--no-conversation",
+        "--no-display-prompt",
+        "--simple-io",
+        "--no-warmup",
+        "--n-gpu-layers",
+        "0",
+        "--threads",
+        "3",
+        "--threads-batch",
+        "3",
+        "--ctx-size",
+        "0",
+        "--temp",
+        "0",
+        "--seed",
+        "42",
+        "--predict",
+        "384"
+      ],
+      "model_completion": "<think>\nSaturate each arithmetic operation separately.\n</think>\n\n<code>\npub fn find_sqpccv(input: i32, other: i32) -> i32 {\n    input.saturating_mul(3).saturating_add(other)\n}\n</code>",
+      "eos": true,
+      "status": "passed",
+      "format_ok": true,
+      "compiled": true,
+      "passed": 13,
+      "total": 13,
+      "reward": 1.3,
+      "failed_cases": []
+    },
+    {
+      "model": "Q8_0",
+      "problem": "test-20261203-L1-0",
+      "prompt": "/// Find the saturating product of `input` and 3, followed by saturating addition of `other`.\npub fn find_sqpccv(input: i32, other: i32) -> i32",
+      "stdout_sha256": "bcd140b81c7b65f8affe9dcde66ef1c05a178c8f72ded5eb2dc7f63510d0ffe7",
+      "cli_flags": [
+        "--no-conversation",
+        "--no-display-prompt",
+        "--simple-io",
+        "--no-warmup",
+        "--n-gpu-layers",
+        "0",
+        "--threads",
+        "3",
+        "--threads-batch",
+        "3",
+        "--ctx-size",
+        "0",
+        "--temp",
+        "0",
+        "--seed",
+        "42",
+        "--predict",
+        "384"
+      ],
+      "model_completion": "<think>\nSaturate each arithmetic operation separately.\n</think>\n\n<code>\npub fn find_sqpccv(input: i32, other: i32) -> i32 {\n    input.saturating_mul(3).saturating_add(other)\n}\n</code>",
+      "eos": true,
+      "status": "passed",
+      "format_ok": true,
+      "compiled": true,
+      "passed": 13,
+      "total": 13,
+      "reward": 1.3,
+      "failed_cases": []
+    },
+    {
+      "model": "Q8_0",
+      "problem": "test-20261203-L2-1",
+      "prompt": "/// Find word number `target` (zero based) borrowed from `data`, splitting on Unicode whitespace.\npub fn compute_mmnnwl(data: &str, target: usize) -> Option<&str>",
+      "stdout_sha256": "4d7dbbdd123668a729548e3c4837ee87abb120c7099aa992637c8a47aee28d1e",
+      "cli_flags": [
+        "--no-conversation",
+        "--no-display-prompt",
+        "--simple-io",
+        "--no-warmup",
+        "--n-gpu-layers",
+        "0",
+        "--threads",
+        "3",
+        "--threads-batch",
+        "3",
+        "--ctx-size",
+        "0",
+        "--temp",
+        "0",
+        "--seed",
+        "42",
+        "--predict",
+        "384"
+      ],
+      "model_completion": "<think>\nSplit without allocation and take the requested word.\n</think>\n\n<code>\npub fn compute_mmnnwl(data: &str, target: usize) -> Option<&str> {\n    data.split_whitespace().nth(target)\n}\n</code>",
+      "eos": true,
+      "status": "passed",
+      "format_ok": true,
+      "compiled": true,
+      "passed": 17,
+      "total": 17,
+      "reward": 1.3,
+      "failed_cases": []
+    }
+  ],
+  "cli_grading_method": "Pin b6500. Feed raw rendered ChatML prompt; use stdout only, remove CLI's trailing ' [end of text]' display and whitespace. Verify with repository's sandboxed rustc, generated hidden cases, phase B. No corrections to generated source."
+}

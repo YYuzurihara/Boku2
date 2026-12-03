@@ -1,0 +1,1270 @@
+{
+  "checkpoint_sha256": "eb8acb85a3d43de6a40d983baea238731617d90c1250aa5e81e2e4bf526d3611",
+  "tokenizer_sha256": "71c55a69f0778f0d4bee67233dd652043dfcdd3429c0edc2063eb04d2887cbf7",
+  "split": "val",
+  "seed": 42,
+  "levels": [
+    1,
+    2
+  ],
+  "samples_per_problem": 8,
+  "problem_count": 100,
+  "ks": [
+    1,
+    8
+  ],
+  "temperature": 0.8,
+  "max_new_tokens": 384,
+  "status_counts": {
+    "passed": 799,
+    "compile_error": 1
+  },
+  "compile_errors_by_code": {
+    "E0425": 1
+  },
+  "failure_examples": {
+    "compile_error": {
+      "id": "val-42-L2-12",
+      "prompt": "/// Compute the value in `input` plus 2, or Err(\"missing or overflow\") for None or overflow.\npub fn derive_efkmhs(input: Option<i64>) -> Result<i64, &'static str>",
+      "output": "<think>\nChain checked addition and turn the absent result into an error.\n</think>\n\n<code>\npub fn derive_eabrxs(input: Option<i64>) -> Result<i64, &'static str> {\n    input.and_then(|n| n.checked_add(2)).ok_or(\"missing or overflow\")\n}\n</code>",
+      "diagnostic": "error[E0425]: cannot find function `derive_efkmhs` in module `super::super::candidate`\n --> /work/suite.rs:5:98\n  |\n5 | pub fn derive_efkmhs(input: Option<i64>) -> Result<i64, &'static str> { super::super::candidate::derive_efkmhs(input) }\n  |                                                                                                  ^^^^^^^^^^^^^\n  |\n ::: /work/candidate.rs:1:1\n  |\n1 | pub fn derive_eabrxs(input: Option<i64>) -> Result<i64, &'static str> {\n  | --------------------------------------------------------------------- similarly named function `derive_eabrxs` defined here\n  |\nhelp: a function with a similar name exists\n  |\n5 - pub fn derive_efkmhs(input: Option<i64>) -> Result<i64, &'static str> { super::super::candidate::derive_efkmhs(input) }\n5 + pub fn derive_efkmhs(input: Option<i64>) -> Result<i64, &'static str> { super::super::candidate::derive_eabrxs(input) }\n  |\nhelp: consider importing this function\n  |\n5 + use crate::checks::oracle::derive_efkmhs;\n  |\nhelp: if you import `derive_efkmhs`, refer to it directly\n  |\n5 - pub fn derive_efkmhs(input: Option<i64>) -> Result<i64, &'static str> { super::super::candidate::derive_efkmhs(input) }\n5 + pub fn derive_efkmhs(input: Option<i64>) -> Result<i64, &'static str> { derive_efkmhs(input) }\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n"
+    }
+  },
+  "problems": [
+    {
+      "id": "val-42-L1-0",
+      "prompt_sha256": "234cf3f1804bf9bf666105520457cf96fc8a16e643cb3d751ff6d841e2347725",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-0",
+      "prompt_sha256": "9416d5527853ac5250b0233a587cc3a7c1130fe8e4b967c904c9b2046988c87d",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-1",
+      "prompt_sha256": "2bfcbe7bebdccaa6eaea26196ed7ec18f4f516a6a8a554406a7cbaf24b8a9307",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-1",
+      "prompt_sha256": "6bbb7ef4dc1227f15f640a68bf13ec7e31ea8bfd1d56b2807508dedbc5ce73cd",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-2",
+      "prompt_sha256": "063e41bcd0a4b192a7113f1df0fcc6a468a6cff460b7d4a0a4b171006c534db3",
+      "template": "subtract_pair",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 88
+    },
+    {
+      "id": "val-42-L2-2",
+      "prompt_sha256": "93e9d9491ef28ece75f264f2653fb2627311af752c410e462f9b19836c15a666",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-3",
+      "prompt_sha256": "e63b16745ecc889feaf850c56c39b8a5c89f406055586a1eaa1922baa7592714",
+      "template": "sign_class",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 64
+    },
+    {
+      "id": "val-42-L2-3",
+      "prompt_sha256": "21269a48155fe057a0c338b42cfd7aa666dfd5e6f7909c3fd673f7f8299c106f",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-4",
+      "prompt_sha256": "bae9d1faf3d2e179758f3e78b162708981e069cc1802a49ceafeadcac9bd8fe1",
+      "template": "count_below",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 72
+    },
+    {
+      "id": "val-42-L2-4",
+      "prompt_sha256": "baa1913558053adf9eed9c5d07b77edb6c8caab9d78f69a5902cc1af3359ed5f",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-5",
+      "prompt_sha256": "ad76c141c200bdc4be6edd08abc12acb0e2b290c6dd2f5dc28b9f96cd0d4be28",
+      "template": "reverse_prefix",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 128
+    },
+    {
+      "id": "val-42-L2-5",
+      "prompt_sha256": "0088d9bea3f7b69df78e17ada9428a17c18d79929555727c797bff306bec0da0",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-6",
+      "prompt_sha256": "8e5cf331aa19b50f56a646499e3640fa81d6130e710f8e5e5d6e7627861e83c5",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-6",
+      "prompt_sha256": "f3df56cfe1a70495949b87c4f4dadc3b3b287dde12e68be22f604986d2d8bd7c",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-7",
+      "prompt_sha256": "54f4ec33703889c7a6b78dd87c67dde847249de1e98307ec836ebd20a543e3bb",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-7",
+      "prompt_sha256": "ef7e6a3887f20c7bba0e4f276e38abc800ea4f5843fa0005aef5ad37af3c8347",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-8",
+      "prompt_sha256": "3ac3ff5c022612dbea0166a5c25a9dbdf97cce900caf8ce6bfc6d49912ca56b7",
+      "template": "subtract_pair",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 88
+    },
+    {
+      "id": "val-42-L2-8",
+      "prompt_sha256": "674deb12c10a3cd6673c4aed7ff415b3a41947beb2cfea62b9306569d98371cd",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-9",
+      "prompt_sha256": "c8fb8ebb5db6cf5b2c3daa5b053699c3a4eba70b440ecfeded41e939e963b051",
+      "template": "sign_class",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 64
+    },
+    {
+      "id": "val-42-L2-9",
+      "prompt_sha256": "506a46ed48f69c63907c2f7aec2574aceab67282b1f8619b7695be8b1861731f",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-10",
+      "prompt_sha256": "b196705c7f0c5f3e4a5d2fd8e544a198b9cdd65dce0d32354ea91e166b94aac5",
+      "template": "count_below",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 72
+    },
+    {
+      "id": "val-42-L2-10",
+      "prompt_sha256": "f4866910d7ee79b6d58bb31cf36ee47fbc19c6ca0474d3663e6a5527102ba457",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-11",
+      "prompt_sha256": "f8d7ef17dda8e124ada615bea4fca046c2589140a7565e52ab021d4cae4a6ce1",
+      "template": "reverse_prefix",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 128
+    },
+    {
+      "id": "val-42-L2-11",
+      "prompt_sha256": "c642676e58a5d2d007af9a3dfcf754b82178d0ac8fe0a85aebd86db29d465179",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-12",
+      "prompt_sha256": "cd43f32e84566057bdb4c76e5fb84b5a6b7aeef977f94e82c1a26197cf01bc35",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-12",
+      "prompt_sha256": "f193fb642ef6135141e477651d9bd9daa2ef5ff931a1e50dd69eb269451e8380",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 7,
+      "formatted": 8,
+      "correct": 7,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-13",
+      "prompt_sha256": "39b2ca64a078487fc6032dc1662afbfd60d62bc7541bdedc1feed9386bd2fdc1",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-13",
+      "prompt_sha256": "4d9880289865454d628e36963ec5e61795d84d2398d804ac57059bcc142e03f1",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-14",
+      "prompt_sha256": "d739fc97b1945634e1f22e91c08d18dcdc611aca7f2f060c14d331d96ae7a3a8",
+      "template": "subtract_pair",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 88
+    },
+    {
+      "id": "val-42-L2-14",
+      "prompt_sha256": "b066e6eb934ec0007a0149e93bef8ce083b5b7d593da9ad66a138a67c5f79d2a",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-15",
+      "prompt_sha256": "5b400addec73e6536c975f945d412fd02241dd5ef02483e6f1164fc283cb4b01",
+      "template": "sign_class",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 64
+    },
+    {
+      "id": "val-42-L2-15",
+      "prompt_sha256": "ee61d5937be45e1d27826cee2bf745c61b9c27040ff4e89935ba3a30c01c7304",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-16",
+      "prompt_sha256": "d959e8a3643ba49437e73a91d60862f986cfde7d4340c3a21458eaa4ce36adb1",
+      "template": "count_below",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 72
+    },
+    {
+      "id": "val-42-L2-16",
+      "prompt_sha256": "d6e5fdaa21cee1fe809123425d688821f9fbf3b03bf7cb03071eebbb2448384f",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-17",
+      "prompt_sha256": "af79de5306ba648c8505f29165ca2eac4a9b5737af2d3ab8f3aa14e794ae2729",
+      "template": "reverse_prefix",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 128
+    },
+    {
+      "id": "val-42-L2-17",
+      "prompt_sha256": "920d3c729f6ab542cd0a6d1e7c212046f1fc6850524afefef1b1d787637580f5",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-18",
+      "prompt_sha256": "4716261b560fed5f22601dceb69912f54386629c42da8d441f0888b574ae31bb",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-18",
+      "prompt_sha256": "2fc8c0154ae0493a559a3d0293251e730e4fb7a3975939031e7f3f23ff8a49cb",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-19",
+      "prompt_sha256": "501854adbe3e7f5bd2824477a9dc686846bb208d89efd0fc1ff690dd94b681a7",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-19",
+      "prompt_sha256": "233237e014e51cca38f616c00255dddad94a4d89c7eb16a0ca46ea4dc7c3f2b7",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-20",
+      "prompt_sha256": "4295b6e6e0b03da7c8039e30fc20a5be7cb4a309ed94000db472644cf0714173",
+      "template": "subtract_pair",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 88
+    },
+    {
+      "id": "val-42-L2-20",
+      "prompt_sha256": "da168bcb0b27be95e114c9a9174ba769166591e0d1266cbd18b1f5460beb80b3",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-21",
+      "prompt_sha256": "3ad16c95817d7d485d5272f33f5bcae28e831bd68cbe46326b0c07960f4069fc",
+      "template": "sign_class",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 64
+    },
+    {
+      "id": "val-42-L2-21",
+      "prompt_sha256": "277954c725a8c54cd0e3956ea75577869b3d90f66734b55152bcccfa8b4d41c6",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-22",
+      "prompt_sha256": "1a09f46bcb82d2ed92ffe15c7626a682bd44072480e50a034f1c895326a54004",
+      "template": "count_below",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 72
+    },
+    {
+      "id": "val-42-L2-22",
+      "prompt_sha256": "ba27a96701edc2316b71bcb4b6dcc3a6a6e9a1b6a95f5faffef6ce1a2ba7a835",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-23",
+      "prompt_sha256": "00e56dfd9311e77c0c8a0aaa376874c94748078307b7a5fc9be6913dcdab79d3",
+      "template": "reverse_prefix",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 128
+    },
+    {
+      "id": "val-42-L2-23",
+      "prompt_sha256": "c2c95b72fcbb91c203b737e226400b52f08fe8a859e0abffe1762c34fa2ea305",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-24",
+      "prompt_sha256": "d60f25e4804e81e512fa564d3f180b60d7dea65de2d9b848dddd59354c1503d7",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-24",
+      "prompt_sha256": "a5332e58539bd9067f2abf2feabeabce0844dee0c4996dcfdf0e9f5b84b2159f",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-25",
+      "prompt_sha256": "f66561aa61ce6e9c26adbd14af0983cc9c6ddc75b4687aef7289538d174f449f",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-25",
+      "prompt_sha256": "6178036cd22fc8b340b1ea2ed29289e5de2bc2ba74eb5d1537786514bcd28740",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-26",
+      "prompt_sha256": "e79e853bd768b27a4a07ba537f4840d9f8498708a621bd3fc01918abb831f6b1",
+      "template": "subtract_pair",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 88
+    },
+    {
+      "id": "val-42-L2-26",
+      "prompt_sha256": "c18d4e75ebf2335229f2e04e536fb4b482d1a7a38a4062268ad5df1c36c64615",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-27",
+      "prompt_sha256": "00a2758d65d3c1c9a065f6d4e3bc8f924a8dc3b792572e1c08fc828be9bb50da",
+      "template": "sign_class",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 64
+    },
+    {
+      "id": "val-42-L2-27",
+      "prompt_sha256": "782fa06110baec2c23c45234abf6ea372c5ff4cd8abf907a481059ad34ea955e",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-28",
+      "prompt_sha256": "e0d40633913a423abbe7f678c60eb591f559ff76d425fbb51d217b09684c600d",
+      "template": "count_below",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 72
+    },
+    {
+      "id": "val-42-L2-28",
+      "prompt_sha256": "2e92c4768e5835e34cfb2c12528c27dcdb26616f66aa1b0adca70c81e8ed2f62",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-29",
+      "prompt_sha256": "80a8100c670d76622da374958e1c40f207a45c3907c07ba7c5115c30a038f274",
+      "template": "reverse_prefix",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 128
+    },
+    {
+      "id": "val-42-L2-29",
+      "prompt_sha256": "e418fda47c4ee2162ada2091c15cc20f017a53a1b35ead404dccfdd6d3f094ad",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-30",
+      "prompt_sha256": "c15d0068b3210b467c45a38031735c74bd6a9990bf00f6423bde9b31e8fc7615",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-30",
+      "prompt_sha256": "bf15e3db14de58c5d9bcb1e9a704b02f906eec08715ea3f885acada5946c3915",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-31",
+      "prompt_sha256": "75eea36d8549e2807a1eb1e8e5368e397f613fa50d11ff355abdbe3bda4998ae",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-31",
+      "prompt_sha256": "1db169beb28401506974ae1188e8ea4abc5bc6d31566b0b99e1dd79fe205fce5",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-32",
+      "prompt_sha256": "c2cbea7e7589f2b9f64600c6ac93d6c962329d71499898146e9c00288a0544ee",
+      "template": "subtract_pair",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 88
+    },
+    {
+      "id": "val-42-L2-32",
+      "prompt_sha256": "646e889b167caf97b89bc45264ee8866ff2509a19b820cd34f47859495075865",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-33",
+      "prompt_sha256": "8086705310c71771a3bd7636b5e1fd236769551214e0b82bfeb37e3061e3b744",
+      "template": "sign_class",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 64
+    },
+    {
+      "id": "val-42-L2-33",
+      "prompt_sha256": "3b2b25a38aa00bb38d3d5e7e4427eac57e5a915517033b46a59f25ddbb00f515",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-34",
+      "prompt_sha256": "d60edf1f7e714cc5b9c420c9619ffbd0ec675514bb6f520fd39f5d05b8952275",
+      "template": "count_below",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 72
+    },
+    {
+      "id": "val-42-L2-34",
+      "prompt_sha256": "d65bcc3c8b35e9a2089d28f7bac96bec9e79cf572ba8865e1910d420cea6c187",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-35",
+      "prompt_sha256": "1739548e9c0d446e1763dd34cfee9526703f29f40d4171223182bb21398a6978",
+      "template": "reverse_prefix",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 128
+    },
+    {
+      "id": "val-42-L2-35",
+      "prompt_sha256": "fcd3e6f97104282c1b070629891ee32364a7f0794a383d8e6b37057c4f4a67ae",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-36",
+      "prompt_sha256": "00f6cc7b1f6c859ad9af215d03b8b58b2f789703a76a998c211bdd00e917d7ac",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-36",
+      "prompt_sha256": "2f63b40269132ae2ac52ce34a9c216393e588e5ec21aa2ec749859910ee0fb0d",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-37",
+      "prompt_sha256": "dd0ff1f2549a843fda5f4672b444bbeadbff91a372cad609e04eff73b79e4988",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-37",
+      "prompt_sha256": "33f01ffe83ebaa180dc7b5fca0ab04f99d0aef4631353efca1891015e5df5048",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-38",
+      "prompt_sha256": "c78fdc4aa08efae611ec20a75a4985196fcf934738ba3b00b24073da32264eaa",
+      "template": "subtract_pair",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 88
+    },
+    {
+      "id": "val-42-L2-38",
+      "prompt_sha256": "9f6daaa9a156d456731edf26ae420fb1bca23461359eacbd131b3c675e0d4030",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-39",
+      "prompt_sha256": "cc91976e6697badde4b21e66cce172bb503befd4446492f5b36fe2e7b40e89f3",
+      "template": "sign_class",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 64
+    },
+    {
+      "id": "val-42-L2-39",
+      "prompt_sha256": "6be6b0a203c006d67c81b8c36d5783a2d7e7f49801a5e178b2b3fdb6b0fdbc27",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-40",
+      "prompt_sha256": "2a144567cf35313472084b450b62a7a62db6f434f237249f1310432c11ce33c4",
+      "template": "count_below",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 72
+    },
+    {
+      "id": "val-42-L2-40",
+      "prompt_sha256": "40d05b30159cbadf7fc8301933ea717c0145824baffaff4ded99a4b09cda5e3c",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-41",
+      "prompt_sha256": "e7d7e53e9214c34ad904984a86fe4b46825308fa97f97f2bf82534e6a46a4203",
+      "template": "reverse_prefix",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 128
+    },
+    {
+      "id": "val-42-L2-41",
+      "prompt_sha256": "f62ea0c24fe00ef04b6734fdd373567ecf58bee1b83e6c81ddb5a66d055ed104",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-42",
+      "prompt_sha256": "ecc4e6514165313ee766178e2ba082869322be50dab0c6431c6c8fc548364223",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-42",
+      "prompt_sha256": "57a3547799f24dc29c7128c304a1ee48aa9f09d9510377cae138782166c97fbd",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-43",
+      "prompt_sha256": "c872d7641dd6be40137439ee33d6840b17069436084bb6f040b7412f8444bd62",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-43",
+      "prompt_sha256": "db980cc0835724206aa41361cf832faa2215bbb1c8c134205b6286cf829e5d40",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-44",
+      "prompt_sha256": "49862d84635d93b1cb0868a3c80e01057952e0fc0eb0b5f4cdd7792da9bac7ca",
+      "template": "subtract_pair",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 88
+    },
+    {
+      "id": "val-42-L2-44",
+      "prompt_sha256": "dd68ab2287f2b7746458d715a170e10dde7b7ddcd93e5b43dcb4847cd93cc00a",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-45",
+      "prompt_sha256": "8cc3abc6772b3b10f843ba4b99bf8ae0d3a1fe4c2b1de3f1dabd1520c3fb2d71",
+      "template": "sign_class",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 64
+    },
+    {
+      "id": "val-42-L2-45",
+      "prompt_sha256": "04f80f6a8b596feab5817c109a21c092dcc00ab455af23d7d538e0efe1701b79",
+      "template": "largest_multiple",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    },
+    {
+      "id": "val-42-L1-46",
+      "prompt_sha256": "9b234186623b7074fc09653a81d1ab0c7eace91875ac9e8bc3a5445934018ff5",
+      "template": "count_below",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 72
+    },
+    {
+      "id": "val-42-L2-46",
+      "prompt_sha256": "ccc37e4491a01fc50192f10d4ea3e3a154e3003f0247571a6f4ec7b1635f642a",
+      "template": "second_word",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L1-47",
+      "prompt_sha256": "9990c7248e5f1f1ca47a615bbe8dffb98b4c30d7ddd17075075bdd6ea43ef1a5",
+      "template": "reverse_prefix",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 128
+    },
+    {
+      "id": "val-42-L2-47",
+      "prompt_sha256": "f7f47ef289862b45db90732fa0155a6f319c0112b28f352d7fc323449bd66dc1",
+      "template": "checked_option",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 104
+    },
+    {
+      "id": "val-42-L1-48",
+      "prompt_sha256": "725e32910d39e13ba0fc3fa39846ca9a9ac04b0fe32674571e29d3f4a2b76b25",
+      "template": "saturating_affine",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 56
+    },
+    {
+      "id": "val-42-L2-48",
+      "prompt_sha256": "ec805bed455c1422e6cbeb832e9b120699807e94884465bd72e401a63d43cb0a",
+      "template": "take_while",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 112
+    },
+    {
+      "id": "val-42-L1-49",
+      "prompt_sha256": "d2f0677aa2d04f0c879d4a76baf95cedc1e0303ff09ae0de6c80192f13038aa0",
+      "template": "bit_rotate",
+      "level": 1,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 80
+    },
+    {
+      "id": "val-42-L2-49",
+      "prompt_sha256": "45455abbd28dc9dc1195387ca18a03f7b09f4d68a0e628828fc7f8c5a9f102ef",
+      "template": "char_at",
+      "level": 2,
+      "samples": 8,
+      "compiled": 8,
+      "formatted": 8,
+      "correct": 8,
+      "think_tokens": 96
+    }
+  ],
+  "metrics": {
+    "pass@1": 0.99875,
+    "pass@8": 1.0,
+    "format_rate": 1.0,
+    "compile_rate": 0.99875,
+    "avg_think_tokens": 11.15
+  },
+  "ci95": {
+    "pass@1": [
+      0.99625,
+      1.0
+    ],
+    "pass@8": [
+      1.0,
+      1.0
+    ],
+    "format_rate": [
+      1.0,
+      1.0
+    ],
+    "compile_rate": [
+      0.99625,
+      1.0
+    ],
+    "avg_think_tokens": [
+      10.65,
+      11.620249999999999
+    ]
+  },
+  "diversity": {
+    "candidates": 800,
+    "distinct_completions_global": 101,
+    "distinct_thinks_global": 11,
+    "extracted_thinks": 800,
+    "exact_plan_matches": 800,
+    "plan_match_rate": 1.0,
+    "per_problem_distinct_completions_mean": 1.01,
+    "per_problem_distinct_thinks_mean": 1.0
+  },
+  "by_level": {
+    "1": {
+      "problem_count": 50,
+      "solved_at_8": 50,
+      "correct_candidates": 400,
+      "metrics": {
+        "pass@1": 1.0,
+        "pass@8": 1.0,
+        "format_rate": 1.0,
+        "compile_rate": 1.0,
+        "avg_think_tokens": 10.1
+      },
+      "ci95": {
+        "pass@1": [
+          1.0,
+          1.0
+        ],
+        "pass@8": [
+          1.0,
+          1.0
+        ],
+        "format_rate": [
+          1.0,
+          1.0
+        ],
+        "compile_rate": [
+          1.0,
+          1.0
+        ],
+        "avg_think_tokens": [
+          9.38,
+          10.92
+        ]
+      },
+      "diversity": {
+        "candidates": 400,
+        "distinct_completions_global": 50,
+        "distinct_thinks_global": 6,
+        "extracted_thinks": 400,
+        "exact_plan_matches": 400,
+        "plan_match_rate": 1.0,
+        "per_problem_distinct_completions_mean": 1.0,
+        "per_problem_distinct_thinks_mean": 1.0
+      }
+    },
+    "2": {
+      "problem_count": 50,
+      "solved_at_8": 50,
+      "correct_candidates": 399,
+      "metrics": {
+        "pass@1": 0.9975,
+        "pass@8": 1.0,
+        "format_rate": 1.0,
+        "compile_rate": 0.9975,
+        "avg_think_tokens": 12.2
+      },
+      "ci95": {
+        "pass@1": [
+          0.9925,
+          1.0
+        ],
+        "pass@8": [
+          1.0,
+          1.0
+        ],
+        "format_rate": [
+          1.0,
+          1.0
+        ],
+        "compile_rate": [
+          0.9925,
+          1.0
+        ],
+        "avg_think_tokens": [
+          11.84,
+          12.56
+        ]
+      },
+      "diversity": {
+        "candidates": 400,
+        "distinct_completions_global": 51,
+        "distinct_thinks_global": 5,
+        "extracted_thinks": 400,
+        "exact_plan_matches": 400,
+        "plan_match_rate": 1.0,
+        "per_problem_distinct_completions_mean": 1.02,
+        "per_problem_distinct_thinks_mean": 1.0
+      }
+    }
+  },
+  "execution": {
+    "device": "NVIDIA RTX PRO 2000 Blackwell Generation Laptop GPU",
+    "dtype": "float32",
+    "elapsed_seconds": 97.310439454,
+    "torch_version": "2.13.0+cu130"
+  }
+}

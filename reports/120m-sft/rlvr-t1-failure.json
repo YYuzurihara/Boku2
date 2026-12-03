@@ -1,0 +1,67 @@
+{
+  "position": 126,
+  "id": "train-3123-L3-5726",
+  "prompt": "/// Compute the largest sum of nonadjacent entries of `items` (length at most 1000), allowing the empty set.\npub fn find_lzwkkn(items: &[i32]) -> i64",
+  "reference": "pub fn find_lzwkkn(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}",
+  "reference_passed": 13,
+  "reference_total": 13,
+  "original_candidate_texts_preserved": false,
+  "fresh_samples": {
+    "device": "cpu",
+    "dtype": "bf16",
+    "seed": 3123,
+    "temperature": 1.0,
+    "statuses": {
+      "compile_error": 8
+    },
+    "outputs": [
+      {
+        "completion": "<think>\nTrack the best sums ending before each of the last two positions.\n</think>\n\n<code>\npub fn find_lzplg(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}\n</code>",
+        "diagnostic": "error[E0425]: cannot find function `find_lzwkkn` in module `super::super::candidate`\n --> /work/suite.rs:5:69\n  |\n5 | pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n  |                                                                     ^^^^^^^^^^^ not found in `super::super::candidate`\n  |\nhelp: consider importing this function\n  |\n5 + use crate::checks::oracle::find_lzwkkn;\n  |\nhelp: if you import `find_lzwkkn`, refer to it directly\n  |\n5 - pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n5 + pub fn find_lzwkkn(items: &[i32]) -> i64 { find_lzwkkn(items) }\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+        "status": "compile_error"
+      },
+      {
+        "completion": "<think>\nTrack the best sums ending before each of the last two positions.\n</think>\n\n<code>\npub fn find_lzmjj(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}\n</code>",
+        "diagnostic": "error[E0425]: cannot find function `find_lzwkkn` in module `super::super::candidate`\n --> /work/suite.rs:5:69\n  |\n5 | pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n  |                                                                     ^^^^^^^^^^^ not found in `super::super::candidate`\n  |\nhelp: consider importing this function\n  |\n5 + use crate::checks::oracle::find_lzwkkn;\n  |\nhelp: if you import `find_lzwkkn`, refer to it directly\n  |\n5 - pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n5 + pub fn find_lzwkkn(items: &[i32]) -> i64 { find_lzwkkn(items) }\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+        "status": "compile_error"
+      },
+      {
+        "completion": "<think>\nTrack the best sums ending before each of the last two positions.\n</think>\n\n<code>\npub fn find_lz_fs(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}\n</code>",
+        "diagnostic": "error[E0425]: cannot find function `find_lzwkkn` in module `super::super::candidate`\n --> /work/suite.rs:5:69\n  |\n5 | pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n  |                                                                     ^^^^^^^^^^^ not found in `super::super::candidate`\n  |\nhelp: consider importing this function\n  |\n5 + use crate::checks::oracle::find_lzwkkn;\n  |\nhelp: if you import `find_lzwkkn`, refer to it directly\n  |\n5 - pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n5 + pub fn find_lzwkkn(items: &[i32]) -> i64 { find_lzwkkn(items) }\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+        "status": "compile_error"
+      },
+      {
+        "completion": "<think>\nTrack the best sums ending before each of the last two positions.\n</think>\n\n<code>\npub fn find_lz decimal(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}\n</code>",
+        "diagnostic": "error: missing parameters for function definition\n --> /work/candidate.rs:1:15\n  |\n1 | pub fn find_lz decimal(items: &[i32]) -> i64 {\n  |               ^\n  |\nhelp: add a parameter list\n  |\n1 | pub fn find_lz() decimal(items: &[i32]) -> i64 {\n  |               ++\n\nerror: expected one of `->`, `<`, `where`, or `{`, found `decimal`\n --> /work/candidate.rs:1:16\n  |\n1 | pub fn find_lz decimal(items: &[i32]) -> i64 {\n  |                ^^^^^^^ expected one of `->`, `<`, `where`, or `{`\n\nerror: aborting due to 2 previous errors\n\n",
+        "status": "compile_error"
+      },
+      {
+        "completion": "<think>\nTrack the best sums ending before each of the last two positions.\n</think>\n\n<code>\npub fn find_lz_vgbh(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}\n</code>",
+        "diagnostic": "error[E0425]: cannot find function `find_lzwkkn` in module `super::super::candidate`\n --> /work/suite.rs:5:69\n  |\n5 | pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n  |                                                                     ^^^^^^^^^^^ not found in `super::super::candidate`\n  |\nhelp: consider importing this function\n  |\n5 + use crate::checks::oracle::find_lzwkkn;\n  |\nhelp: if you import `find_lzwkkn`, refer to it directly\n  |\n5 - pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n5 + pub fn find_lzwkkn(items: &[i32]) -> i64 { find_lzwkkn(items) }\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+        "status": "compile_error"
+      },
+      {
+        "completion": "<think>\nTrack the best sums ending before each of the last two positions.\n</think>\n\n<code>\npub fn find_lz_niquop(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}\n</code>",
+        "diagnostic": "error[E0425]: cannot find function `find_lzwkkn` in module `super::super::candidate`\n --> /work/suite.rs:5:69\n  |\n5 | pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n  |                                                                     ^^^^^^^^^^^ not found in `super::super::candidate`\n  |\nhelp: consider importing this function\n  |\n5 + use crate::checks::oracle::find_lzwkkn;\n  |\nhelp: if you import `find_lzwkkn`, refer to it directly\n  |\n5 - pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n5 + pub fn find_lzwkkn(items: &[i32]) -> i64 { find_lzwkkn(items) }\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+        "status": "compile_error"
+      },
+      {
+        "completion": "<think>\nTrack the best sums ending before each of the last two positions.\n</think>\n\n<code>\npub fn find_lzsrcz(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}\n</code>",
+        "diagnostic": "error[E0425]: cannot find function `find_lzwkkn` in module `super::super::candidate`\n --> /work/suite.rs:5:69\n  |\n5 | pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n  |                                                                     ^^^^^^^^^^^ not found in `super::super::candidate`\n  |\nhelp: consider importing this function\n  |\n5 + use crate::checks::oracle::find_lzwkkn;\n  |\nhelp: if you import `find_lzwkkn`, refer to it directly\n  |\n5 - pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n5 + pub fn find_lzwkkn(items: &[i32]) -> i64 { find_lzwkkn(items) }\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+        "status": "compile_error"
+      },
+      {
+        "completion": "<think>\nTrack the best sums ending before each of the last two positions.\n</think>\n\n<code>\npub fn find_lzjlm(items: &[i32]) -> i64 {\n    let (mut older, mut best) = (0i64, 0i64);\n    for &v in items { (older, best) = (best, best.max(older + i64::from(v))); }\n    best\n}\n</code>",
+        "diagnostic": "error[E0425]: cannot find function `find_lzwkkn` in module `super::super::candidate`\n --> /work/suite.rs:5:69\n  |\n5 | pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n  |                                                                     ^^^^^^^^^^^ not found in `super::super::candidate`\n  |\nhelp: consider importing this function\n  |\n5 + use crate::checks::oracle::find_lzwkkn;\n  |\nhelp: if you import `find_lzwkkn`, refer to it directly\n  |\n5 - pub fn find_lzwkkn(items: &[i32]) -> i64 { super::super::candidate::find_lzwkkn(items) }\n5 + pub fn find_lzwkkn(items: &[i32]) -> i64 { find_lzwkkn(items) }\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+        "status": "compile_error"
+      }
+    ]
+  },
+  "original_group": {
+    "candidates": 8,
+    "formatted": 8,
+    "compiled": 0,
+    "passed_all": 0,
+    "individual_compiler_diagnostics_retained": false
+  }
+}

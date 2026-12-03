@@ -1,0 +1,111 @@
+{
+  "seed": 1234,
+  "stream_cursor": 25870426,
+  "examples": 20696243,
+  "curriculum_phase_end_examples": [
+    2856192,
+    5660672,
+    8024320,
+    20696243
+  ],
+  "checkpoint_rng_sha256": "fbb6c5595727fff8f5ba809d80e5324567e7408a178f211b735f0c60bf41e171",
+  "replay_rng_sha256": "fbb6c5595727fff8f5ba809d80e5324567e7408a178f211b735f0c60bf41e171",
+  "by_level": {
+    "1": 8211816,
+    "2": 5359314,
+    "3": 3960414,
+    "4": 3164699
+  },
+  "by_template": {
+    "saturating_affine": 1367115,
+    "bit_rotate": 1368419,
+    "subtract_pair": 1368663,
+    "sign_class": 1369317,
+    "count_below": 1368680,
+    "reverse_prefix": 1369622,
+    "second_word": 1072397,
+    "take_while": 1072281,
+    "char_at": 1072242,
+    "checked_option": 1072442,
+    "largest_multiple": 1069952,
+    "parentheses": 791715,
+    "lower_bound": 792481,
+    "independent_sum": 791163,
+    "graph_distance": 791860,
+    "decimal_parser": 793195,
+    "iterator_last": 1582238,
+    "generic_min": 1582461
+  },
+  "duplicate_training_names": 0,
+  "train_val_name_overlap": 0,
+  "train_test_name_overlap": 0,
+  "val_test_name_overlap": 0,
+  "val": {
+    "problems": 100,
+    "levels": {
+      "1": 50,
+      "2": 50
+    },
+    "templates": {
+      "saturating_affine": 9,
+      "largest_multiple": 10,
+      "bit_rotate": 9,
+      "second_word": 10,
+      "subtract_pair": 8,
+      "checked_option": 10,
+      "sign_class": 8,
+      "take_while": 10,
+      "count_below": 8,
+      "char_at": 10,
+      "reverse_prefix": 8
+    },
+    "distinct_names": 100,
+    "distinct_prompts": 100,
+    "buckets": {
+      "8": 100
+    },
+    "test_case_range": [
+      10,
+      17
+    ]
+  },
+  "test": {
+    "problems": 100,
+    "levels": {
+      "1": 25,
+      "2": 25,
+      "3": 25,
+      "4": 25
+    },
+    "templates": {
+      "saturating_affine": 5,
+      "largest_multiple": 5,
+      "lower_bound": 5,
+      "generic_min": 13,
+      "bit_rotate": 4,
+      "second_word": 5,
+      "independent_sum": 5,
+      "iterator_last": 12,
+      "subtract_pair": 4,
+      "checked_option": 5,
+      "parentheses": 5,
+      "sign_class": 4,
+      "take_while": 5,
+      "graph_distance": 5,
+      "count_below": 4,
+      "char_at": 5,
+      "decimal_parser": 5,
+      "reverse_prefix": 4
+    },
+    "distinct_names": 100,
+    "distinct_prompts": 100,
+    "buckets": {
+      "9": 100
+    },
+    "test_case_range": [
+      10,
+      17
+    ]
+  },
+  "algorithm_templates_shared_across_splits": true
+}

@@ -1,0 +1,20 @@
+{
+  "val": {
+    "samples": 800,
+    "correct": 799,
+    "code_equals_reference": 799,
+    "whole_trace_equals_reference": 799,
+    "equal_code_success": 799,
+    "distinct_code_and_success": 0,
+    "reward_variation_groups": 1
+  },
+  "test": {
+    "samples": 800,
+    "correct": 800,
+    "code_equals_reference": 800,
+    "whole_trace_equals_reference": 800,
+    "equal_code_success": 800,
+    "distinct_code_and_success": 0,
+    "reward_variation_groups": 0
+  }
+}
