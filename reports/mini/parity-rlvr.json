@@ -1,1 +1,0 @@
-{"problem": "test-42-L1-0", "prompt_tokens": 54, "matching_generated_tokens": 53, "completion": "<think>\nSaturate each arithmetic operation separately.\n</think>\n\n<code>\npub fn derive_ukvljt(key: i64, values: i64) -> i64 {\n    values.saturating_mul(9).saturating_add(key)\n}\n</code><|im_end|>"}

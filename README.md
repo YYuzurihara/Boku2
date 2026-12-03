@@ -6,25 +6,6 @@
 | --- | ---: | ---: | ---: | --- |
 | Boku2-120M | 116,412,672 | 16,384 | 2,048 | モデル設定・学習手順 |
 | Boku2-350M | 354,480,640 | 16,384 | 4,096 | モデル設定・学習手順 |
-| Boku2-mini | 918,912 | 1,024 | 1,024 | SFT と RLVR を実行した重み、HF・GGUF、評価記録 |
-
-## 学習済みモデルを試す
-
-`models/mini-rlvr/hf` は標準の Hugging Face Qwen3 チェックポイントです。同じ重みから作った BF16・Q8_0・Q4_K_M の GGUF も同梱しています。以下はリポジトリ直下から、付属の未学習問題を Q8_0 で解く例です。
-
-```bash
-third_party/llama.cpp/build/bin/llama-cli \
-  -m models/mini-rlvr/boku2-Q8_0.gguf --binary-file examples/saturating.chatml \
-  --no-conversation --no-display-prompt --temp 0 --repeat-penalty 1 -n 128
-```
-
-この問題で生成された関数は、整数の境界値を含む隠しテスト 13 件すべてに通りました。
-
-```rust
-pub fn derive_ukvljt(key: i64, values: i64) -> i64 {
-    values.saturating_mul(9).saturating_add(key)
-}
-```
 
 ## セットアップ
 
@@ -56,9 +37,6 @@ bash scripts/train_120m.sh runs/120m-2p4b
 この設定は問題を逐次生成し、学習中の関数名の重複と評価用の関数名を除きます。目標はパディングを除いた ChatML の問題文と解答の合計です。最後の例を最後まで使用するため、端数は 1 例分未満です。`sft/metrics.jsonl` に累積データトークン数と、実際に損失をかけた解答トークン数を記録します。中断した場合は同じコマンドで `sft/last.pt` から再開できます。学習完了後は `hf/` に重みを書き出します。
 
 ```bash
-# 同梱の小規模実験を再現
-bash scripts/reproduce_mini.sh runs/mini-reproduction
-
 # 課題の標準構成で新規学習
 bash scripts/run_pipeline.sh runs/baseline-120m
 MODEL_CONFIG=configs/model_350m.yaml bash scripts/run_pipeline.sh runs/baseline-350m
@@ -80,4 +58,6 @@ MODEL_CONFIG=configs/model_350m.yaml bash scripts/run_pipeline.sh runs/baseline-
 
 ## 評価結果
 
-同梱モデルの SFT は Level 1〜2、RLVR は Level 1〜4 を使用しました。Level 1〜4 を均等に含む未学習の 40 問・各 8 候補で、pass@1 は SFT 後が 47.81%、RLVR 12 更新後が 47.19% でした。形式遵守率は 94.38% から 95.94% に上がりました。難易度別の失敗例、差の信頼区間、量子化の比較と再現条件を記録しています。[小規模実験のレポート](reports/mini/README.md)
+120MのSFT後の評価では、未使用の100問から生成した800候補がすべてRustのテストに合格しました。英文の仕様を変えた24問では、すべて変更前と同じコードを出力しました。[120Mの評価結果](reports/120m-sft/README.md)
+
+120Mと350Mについて、学習時の損失・勾配ノルム・GPUメモリ使用量の確認結果も記録しています。[標準構成の動作確認](reports/standard-config-smoke.json)
