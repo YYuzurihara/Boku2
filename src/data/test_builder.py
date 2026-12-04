@@ -4,7 +4,7 @@ import json
 import re
 
 
-def build_test_harness(problem, marker=None):
+def build_test_harness(problem, marker=None, *, candidate_name=None):
     # The oracle lives in a private sibling module, outside the candidate's scope.
     # Calling the actual reference avoids duplicating Rust's numeric/string semantics.
     signature = problem.prompt.splitlines()[-1]
@@ -12,7 +12,7 @@ def build_test_harness(problem, marker=None):
     args = ", ".join(re.findall(r"(?:\(|, )([a-z_]\w*): ", signature))
     # Type-check candidate calls against the actual contract before comparing
     # them. A candidate-defined type cannot substitute its own equality rules.
-    adapter = f"{signature} {{ super::super::candidate::{name}({args}) }}"
+    adapter = f"{signature} {{ super::super::candidate::{candidate_name or name}({args}) }}"
     cases = []
     for i, call in enumerate(problem.tests):
         receipt = f' println!("|{marker}:{i}|");' if marker is not None else ""

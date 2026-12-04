@@ -19,6 +19,7 @@ import tempfile
 import time
 
 from ..data.generator import Problem
+from ..data.test_builder import build_test_harness
 from .reward import Verdict, compiled_reward
 from .static_filter import BLOCKED, extract_code
 
@@ -164,6 +165,22 @@ def _diagnostic(run):
     return run.output.decode("utf-8", errors="replace")[-4096:]
 
 
+def _sole_public_function(code):
+    from tree_sitter import Language, Parser
+    import tree_sitter_rust
+
+    root = Parser(Language(tree_sitter_rust.language())).parse(code.encode("utf-8")).root_node
+    if root.has_error:
+        return None
+    names = []
+    for item in root.named_children:
+        if item.type == "function_item" and any(
+            child.type == "visibility_modifier" and child.text == b"pub" for child in item.named_children
+        ):
+            names.append(item.child_by_field_name("name").text.decode("utf-8"))
+    return names[0] if len(names) == 1 else None
+
+
 def verify(problem: Problem, completion: str, phase="A") -> Verdict:
     if phase not in ("A", "B"):
         raise ValueError("phase must be A or B")
@@ -183,9 +200,20 @@ def verify(problem: Problem, completion: str, phase="A") -> Verdict:
     with tempfile.TemporaryDirectory(prefix="boku2_", dir="/dev/shm") as path:
         work = Path(path)
         (work / "candidate.rs").write_text(code, encoding="utf-8")
-        (work / "suite.rs").write_text("#![forbid(unsafe_code)]\nmod candidate;\n" + harness,
-                                       encoding="utf-8")
+        preamble = "#![forbid(unsafe_code)]\nmod candidate;\n"
+        suite = work / "suite.rs"
+        suite.write_text(preamble + harness, encoding="utf-8")
         build = _compile(env, work)
+        # Honor existing Rust exports (including re-exports). Only try another binding
+        # when rustc reports that the original entry point is missing from the candidate.
+        expected = problem.tests[0].split("(", 1)[0]
+        missing_entry = f"cannot find function `{expected}` in module `super::super::candidate`".encode()
+        if build.code and not build.limit and missing_entry in build.output:
+            actual = _sole_public_function(code)
+            if actual and actual != expected:
+                harness = build_test_harness(problem, marker, candidate_name=actual)
+                suite.write_text(preamble + harness, encoding="utf-8")
+                build = _compile(env, work)
         if build.code or build.limit:
             return Verdict("compile_" + (build.limit or "error"), 0.1, True, False, 0, total,
                            _diagnostic(build))

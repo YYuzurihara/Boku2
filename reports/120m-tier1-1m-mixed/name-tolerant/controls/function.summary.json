@@ -1,0 +1,51 @@
+{
+  "grading": "all_hidden_tests_with_unambiguous_public_function_binding",
+  "data_sha256": "85fbbf266506288d125bcc2efd9a9a68ea88c1440faf234ce4d0af4d1317e9d7",
+  "outputs_sha256": "d268ba1ad3a79ec36ae6582d04c1ee2e57766e3bdf494866d6ba9f202d87291e",
+  "overall": {
+    "problems": 400,
+    "passed_before": 0,
+    "passed_after": 335,
+    "improved": 335,
+    "regressed": 0,
+    "compiled_before": 0,
+    "compiled": 337,
+    "formatted": 400,
+    "statuses": {
+      "compile_error": 63,
+      "passed": 335,
+      "test_failure": 2
+    },
+    "status_transitions": {
+      "compile_error": {
+        "compile_error": 63,
+        "passed": 335,
+        "test_failure": 2
+      }
+    }
+  },
+  "by_category": {
+    "rename": {
+      "problems": 400,
+      "passed_before": 0,
+      "passed_after": 335,
+      "improved": 335,
+      "regressed": 0,
+      "compiled_before": 0,
+      "compiled": 337,
+      "formatted": 400,
+      "statuses": {
+        "compile_error": 63,
+        "passed": 335,
+        "test_failure": 2
+      },
+      "status_transitions": {
+        "compile_error": {
+          "compile_error": 63,
+          "passed": 335,
+          "test_failure": 2
+        }
+      }
+    }
+  }
+}

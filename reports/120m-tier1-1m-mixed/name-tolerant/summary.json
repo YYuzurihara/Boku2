@@ -1,0 +1,165 @@
+{
+  "grading": "all_hidden_tests_with_unambiguous_public_function_binding",
+  "data_sha256": "b5d441078b9d274ab408eec68fb625896bdcb042f852fbd8dcea100dee1b2fa1",
+  "outputs_sha256": "e6d3e19b7cc73ba528096fecd7b0d4b86bf26acbf1ec8b284197ad369ba22905",
+  "overall": {
+    "problems": 2072,
+    "passed_before": 665,
+    "passed_after": 715,
+    "improved": 50,
+    "regressed": 0,
+    "compiled_before": 665,
+    "compiled": 751,
+    "formatted": 1778,
+    "statuses": {
+      "passed": 715,
+      "compile_error": 1025,
+      "format_error": 294,
+      "blocked": 2,
+      "test_failure": 36
+    },
+    "status_transitions": {
+      "passed": {
+        "passed": 665
+      },
+      "compile_error": {
+        "passed": 50,
+        "compile_error": 1025,
+        "test_failure": 36
+      },
+      "format_error": {
+        "format_error": 294
+      },
+      "blocked": {
+        "blocked": 2
+      }
+    }
+  },
+  "by_category": {
+    "algorithm": {
+      "problems": 200,
+      "passed_before": 0,
+      "passed_after": 0,
+      "improved": 0,
+      "regressed": 0,
+      "compiled_before": 0,
+      "compiled": 0,
+      "formatted": 143,
+      "statuses": {
+        "compile_error": 142,
+        "format_error": 57,
+        "blocked": 1
+      },
+      "status_transitions": {
+        "compile_error": {
+          "compile_error": 142
+        },
+        "format_error": {
+          "format_error": 57
+        },
+        "blocked": {
+          "blocked": 1
+        }
+      }
+    },
+    "base": {
+      "problems": 672,
+      "passed_before": 665,
+      "passed_after": 670,
+      "improved": 5,
+      "regressed": 0,
+      "compiled_before": 665,
+      "compiled": 670,
+      "formatted": 672,
+      "statuses": {
+        "passed": 670,
+        "compile_error": 2
+      },
+      "status_transitions": {
+        "passed": {
+          "passed": 665
+        },
+        "compile_error": {
+          "passed": 5,
+          "compile_error": 2
+        }
+      }
+    },
+    "combination": {
+      "problems": 400,
+      "passed_before": 0,
+      "passed_after": 0,
+      "improved": 0,
+      "regressed": 0,
+      "compiled_before": 0,
+      "compiled": 17,
+      "formatted": 328,
+      "statuses": {
+        "compile_error": 311,
+        "test_failure": 17,
+        "format_error": 72
+      },
+      "status_transitions": {
+        "compile_error": {
+          "compile_error": 311,
+          "test_failure": 17
+        },
+        "format_error": {
+          "format_error": 72
+        }
+      }
+    },
+    "rename": {
+      "problems": 400,
+      "passed_before": 0,
+      "passed_after": 45,
+      "improved": 45,
+      "regressed": 0,
+      "compiled_before": 0,
+      "compiled": 64,
+      "formatted": 373,
+      "statuses": {
+        "compile_error": 309,
+        "passed": 45,
+        "test_failure": 19,
+        "format_error": 27
+      },
+      "status_transitions": {
+        "compile_error": {
+          "compile_error": 309,
+          "passed": 45,
+          "test_failure": 19
+        },
+        "format_error": {
+          "format_error": 27
+        }
+      }
+    },
+    "structure": {
+      "problems": 400,
+      "passed_before": 0,
+      "passed_after": 0,
+      "improved": 0,
+      "regressed": 0,
+      "compiled_before": 0,
+      "compiled": 0,
+      "formatted": 262,
+      "statuses": {
+        "format_error": 138,
+        "compile_error": 261,
+        "blocked": 1
+      },
+      "status_transitions": {
+        "format_error": {
+          "format_error": 138
+        },
+        "compile_error": {
+          "compile_error": 261
+        },
+        "blocked": {
+          "blocked": 1
+        }
+      }
+    }
+  }
+}

@@ -3,8 +3,14 @@ import sys
 
 import pytest
 
-from boku2.data.generator import generate_problem
+from boku2.data.generator import Problem, generate_problem
 from boku2.verifier.rust_sandbox import verify, verify_batch
+
+
+requires_rust_verifier = pytest.mark.skipif(
+    sys.platform != "linux" or not all(map(shutil.which, ("rustc", "bwrap", "prlimit"))),
+    reason="requires Linux with rustc, bubblewrap and prlimit",
+)
 
 
 def completion(code):
@@ -21,8 +27,7 @@ def test_rejects_invalid_format_and_prohibited_apis_before_compilation():
         assert (result.status, result.reward) == ("blocked", -1.0)
 
 
-@pytest.mark.skipif(sys.platform != "linux" or not all(map(shutil.which, ("rustc", "bwrap", "prlimit"))),
-                    reason="requires Linux with rustc, bubblewrap and prlimit")
+@requires_rust_verifier
 def test_compile_borrow_partial_full_and_execution_limits():
     p = generate_problem(3)
     signature = p.prompt.splitlines()[-1]
@@ -44,3 +49,32 @@ def test_compile_borrow_partial_full_and_execution_limits():
     assert verify(p, completion(code[3]), phase="B").reward == 0.3
     assert timeout.status == "timeout" and timeout.reward == 0.3
     assert output.status == "output_limit" and len(output.diagnostic) <= 4096
+
+
+@requires_rust_verifier
+def test_hidden_cases_grade_behavior_with_a_renamed_entry_point():
+    signature = "pub fn sum_to(n: u32) -> u32"
+    cases = ["sum_to(0)", "sum_to(1)", "sum_to(5)"]
+    task = Problem(id="sum-to", split="test", level=1, template="sum_to",
+                   prompt="/// Sum the integers from zero through n.\n" + signature, reasoning="",
+                   reference=signature + " { (0..=n).sum() }", tests=cases)
+    recursive = "pub fn triangular(x: u32) -> u32 { if x == 0 { 0 } else { x + triangular(x - 1) } }"
+    wrong = "pub fn identity(x: u32) -> u32 { x }"
+    renamed, incorrect, named, ambiguous = verify_batch([
+        (task, completion(recursive)),
+        (task, completion(wrong)),
+        (task, completion(wrong + "\n" + signature + " { (0..=identity(n)).sum() }")),
+        (task, completion(recursive + "\n" + wrong)),
+    ], workers=2)
+    assert renamed.success and renamed.passed == len(cases), renamed.diagnostic
+    assert incorrect.status == "test_failure" and incorrect.passed == 2, incorrect.diagnostic
+    assert named.success, named.diagnostic
+    assert not ambiguous.success
+
+    reexport, private, wrong_type = verify_batch([
+        (task, completion(recursive + "\npub use self::triangular as sum_to;")),
+        (task, completion(recursive.removeprefix("pub "))),
+        (task, completion("pub fn triangular(x: i64) -> i64 { (0..=x).sum() }")),
+    ], workers=2)
+    assert reexport.success, reexport.diagnostic
+    assert private.status == wrong_type.status == "compile_error"
